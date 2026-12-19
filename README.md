@@ -43,6 +43,7 @@ Script output lands in `~/Library/Logs/Roblox/*.log` as `[FLog::CreatorOutput]`
 
 Verified in-game on 0.751 this cycle:
 
+- **Stability:** per-script env sandbox — each script gets an isolated globals table (`__index`→shared env), so one script can no longer clobber globals for later scripts (fixes the long-session "globals go nil" drift).
 - **Signals:** `getconnections` (real connection objects with `.Function` /
   `.Connected` / `:Disconnect` / `:Disable` / `:Enable`), and **`firesignal` /
   `conn:Fire` / `conn:Defer`** (callbacks scheduled through the engine task
@@ -58,4 +59,4 @@ Verified in-game on 0.751 this cycle:
 - **Network:** `request`, `HttpGet` (synchronous, returns real content).
 
 Artifact SHA-256 (`libmimalloc.3.dylib`):
-`0f33902b8905c7e08c97649e1a46cf262d584b629980cf7db473adcaf42d9e22`
+`5aca382ec04aaa7bbe88705ed37d299152c0a835825810ff5e640d501548e765`
